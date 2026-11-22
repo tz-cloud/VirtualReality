@@ -14,16 +14,16 @@
 
 let maze = [
   "wwwwwwww-wwwwwwwwwwwww",
-  "w---w----------------w",
-  "w-w----w-=-----------w",
-  "w-wwww-w-------------w",
-  "w------w-------------w",
-  "w-www----------------w",
-  "w-w-w--w-------------w",
-  "w--------------------w",
-  "w--------------------w",
-  "w--------------------w",
-  "w---------------------",
+  "w---w----------w-----w",
+  "w-w---w-wwwwww-w-www-w",
+  "w-wwwww-w----w-w---w-w",
+  "w-------w-ww-w-w-w-w-w",
+  "w-wwww----w------wwwww",
+  "w-w----w-ww-ww-w-----w",
+  "w-w-wwww-wwwww-wwwww-w",
+  "www-w----w-w-w-------w",
+  "w---w-wwww-w-ww-w-wwww",
+  "w-w-----------www-----",
   "wwwwwwwwwwwwwwwwwwwwww",
 ];
 
