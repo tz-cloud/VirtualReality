@@ -14,16 +14,16 @@
 
 let maze = [
   "wwwwwwww-wwwwwwwwwwwww",
-  "w---w----------w-----w",
+  "w-p-w----------w-----w",
   "w-w---w-wwwwww-w-www-w",
   "w-wwwww-w----w-w---w-w",
-  "w-------w-ww-w-w-w-w-w",
+  "w-------w-ww-w-w-wpwpw",
   "w-wwww----w------wwwww",
-  "w-w----w-ww-ww-w-----w",
-  "w-w-wwww-wwwww-wwwww-w",
-  "www-w----w-w-w-------w",
-  "w---w-wwww-w-ww-w-wwww",
-  "w-w-----------www-----",
+  "w-w----w-wwpww-w-----w",
+  "wpw-wwww-wwwww-wwwww-w",
+  "www-w----wpwpw-------w",
+  "w---wpwwww-w-wwpw-wwww",
+  "wpw-----------www-----",
   "wwwwwwwwwwwwwwwwwwwwww",
 ];
 
@@ -31,7 +31,7 @@ let maze = [
    Add appropriate classes to use as objects in your map.  Choose characters to represent these objects and position them on the map.   In Challenge 5 and 6, you will generate the map using the character representation of the objects you chose to place in the world. Get Creative!
 */
 
-let scene;
+let scene, goldCoins = [];
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
@@ -45,11 +45,12 @@ window.addEventListener("DOMContentLoaded",function() {
       if(cols[c] == "w"){
         new Wall(c,1,r);
       }
-      // else if(cols[c] == "t"){
-      //   new Tree(c,1,r);
-      // }else if(cols[c]=="o"){
-      //   new Rock(c,1,r);
-      // }
+      else if(cols[c] == "-"){
+        let gold = new Gold(c,1,r);
+        goldCoins.push(gold);
+      }else if(cols[c]=="p"){
+        new Play(c,0,r);
+      }
     }
   }
     /* Challenge 3
@@ -59,5 +60,13 @@ window.addEventListener("DOMContentLoaded",function() {
        Make an appropriate decision based on the characters you chose to enter 
        in the maze.  Create an instance of the corresponding object.
     */
-
+  loop();
 })
+
+function loop(){
+  for(let gold of goldCoins){
+    gold.float();
+  }
+
+  window.requestAnimationFrame( loop );
+}
